@@ -1,7 +1,10 @@
 import '../scss/main.scss';
 
 // Видео в карточках проектов: играют, только когда видны на экране.
-const videos = document.querySelectorAll('video[data-autoplay]');
+// Если в системе включено «меньше движения», остаётся обложка.
+const videos = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ? []
+  : document.querySelectorAll('video[data-autoplay]');
 
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(

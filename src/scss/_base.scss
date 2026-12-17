@@ -25,6 +25,17 @@ h1, h2, h3, p, figure {
   margin: 0;
 }
 
+// Без одиноких коротких слов в последней строке
+p {
+  text-wrap: pretty;
+}
+
+.section-title,
+.result__label,
+.result__note {
+  text-wrap: balance;
+}
+
 ul {
   margin: 0;
   padding: 0;
@@ -41,6 +52,16 @@ video {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+// Видимая рамка при переходе по сайту с клавиатуры
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .container {

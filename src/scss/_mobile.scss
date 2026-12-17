@@ -101,7 +101,7 @@
   // ---------- Общие компоненты ----------
   .btn {
     gap: 12px;
-    height: 40px;
+    height: 44px;
     padding: 0 28px;
     font-size: 16px;
     line-height: 24px;
@@ -116,22 +116,26 @@
     width: 20px;
   }
 
-  .btn--grow:hover,
-  .btn--grow:active {
+  .btn--grow:hover {
     transform: none;
   }
 
+  .btn:active,
+  .btn--grow:active {
+    transform: scale(0.97);
+  }
+
   .tags {
-    justify-content: space-between;
+    justify-content: flex-start;
     flex-wrap: nowrap;
-    gap: 4px;
+    gap: 6px;
   }
 
   .tag {
     height: 24px;
-    padding: 0 12px;
-    font-size: 10px;
-    line-height: 12px;
+    padding: 0 8px;
+    font-size: 12px;
+    line-height: 16px;
   }
 
   // ---------- Главная ----------
@@ -177,7 +181,7 @@
   .hero__lead {
     margin: 16px 0 0;
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   .hero__cta {
@@ -225,7 +229,7 @@
     width: auto;
     margin: 0;
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   .case .panel {
@@ -248,9 +252,11 @@
   .panel__mobile {
     display: block;
     position: absolute;
-    top: 48px;
+    // Доли от плашки 336 × 423 (48px и 224px в макете): картинка растёт
+    // вместе с плашкой и не отрывается от её нижнего края
+    top: 11.35%;
     left: 50%;
-    width: 224px;
+    width: 66.67%;
     max-width: none;
     transform: translateX(-50%);
   }
@@ -258,9 +264,10 @@
   // Окно браузера с канбан-доской (USCODE)
   .browser {
     top: 50%;
-    left: 33px;
-    width: 552px;
-    height: 318px;
+    left: 9.82%;
+    width: 164.3%;
+    height: auto;
+    aspect-ratio: 552 / 318;
     border-radius: 20px;
     background: #1b1b1d;
     overflow: hidden;
@@ -268,7 +275,7 @@
 
     img {
       position: absolute;
-      top: 23.4px;
+      top: 7.36%;
       left: 0;
       width: 100%;
       max-width: none;
@@ -296,6 +303,11 @@
     padding: 0 var(--gutter) 40px;
   }
 
+  // Без этого тег «Контакты» на страницах кейсов растягивался на всю ширину
+  .contacts > .tag {
+    align-self: flex-start;
+  }
+
   .contacts__title-wrap {
     width: 100%;
     margin: 12px 0 0 -4px;
@@ -318,9 +330,9 @@
     top: 119px;
     left: 161px;
     right: var(--gutter);
-    max-width: 187px;
+    max-width: 200px;
     margin: 0;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 20px;
   }
 
@@ -362,7 +374,7 @@
     right: var(--gutter);
     width: auto;
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   // Две карточки со статистикой поверх телефона
@@ -391,27 +403,31 @@
   }
 
   .card--stat .card__text {
-    font-size: 8px;
-    line-height: 10px;
+    font-size: 12px;
+    line-height: 16px;
   }
 
   // ALEXOIL: первая карточка справа вверху, вторая слева внизу
   .page-alexoil {
     .scene__media {
       top: 269px;
-      left: 49px;
+      left: calc(50% - 131px);
       width: 257px;
     }
 
-    .card--stat:nth-child(1) { top: 320px; left: 208px; rotate: 4deg; }
-    .card--stat:nth-child(2) { top: 468px; left: 15px; rotate: -4deg; }
+    .card--stat:nth-child(1) { top: 320px; left: calc(50% + 28px); rotate: 4deg; }
+    .card--stat:nth-child(2) { top: 468px; left: calc(50% - 165px); rotate: -4deg; }
   }
 
   // KIDSUP: наоборот — вторая карточка справа, первая слева
   .page-kidsup {
+    .scene {
+      height: 703px;
+    }
+
     .scene__media {
-      top: 287px;
-      left: 49px;
+      top: 311px;
+      left: calc(50% - 131px);
       width: 256px;
     }
 
@@ -419,12 +435,17 @@
       top: 0;
     }
 
-    .card--stat:nth-child(2) { top: 339px; left: 208px; rotate: 4deg; }
-    .card--stat:nth-child(1) { top: 487px; left: 15px; rotate: -4deg; }
+    .card--stat:nth-child(2) { top: 363px; left: calc(50% + 28px); rotate: 4deg; }
+    .card--stat:nth-child(1) { top: 511px; left: calc(50% - 165px); rotate: -4deg; }
   }
 
   // USCODE: заголовок слева, под ним окно с канбан-доской
   .page-uscode {
+    // Высота по скриншоту, чтобы под ним не оставалась пустая полоса
+    .scene {
+      height: calc(353px + 48.6vw);
+    }
+
     .scene__head {
       top: 60px;
       left: var(--gutter);
@@ -434,10 +455,6 @@
       gap: 0;
       text-align: left;
       transform: none;
-    }
-
-    .scene__head .tags {
-      gap: 4px;
     }
 
     .scene__head .scene__title {
@@ -452,7 +469,7 @@
     .scene__media {
       top: 316px;
       left: var(--gutter);
-      width: 403px;
+      width: 112%;
       max-width: none;
       border-radius: 12px 12px 0 0;
     }
@@ -481,7 +498,7 @@
   .text-2 {
     color: var(--color-text);
     font-size: 16px;
-    line-height: 20px;
+    line-height: 24px;
   }
 
   .intro {
@@ -578,6 +595,10 @@
     transform: translateX(-50%);
   }
 
+  .screen:hover > .screen__overlay {
+    transform: none;
+  }
+
   // Текст + один экран
   .split {
     flex-direction: column;
@@ -641,5 +662,42 @@
     &:hover img {
       transform: none;
     }
+  }
+}
+
+// Узкие телефоны: четыре тега должны уместиться в одну строку
+@media (max-width: 375px) {
+  .tags {
+    gap: 4px;
+  }
+
+  .tag {
+    padding: 0 6px;
+  }
+}
+
+@media (max-width: 366px) {
+  .tags {
+    gap: 3px;
+  }
+
+  .tag {
+    padding: 0 5px;
+  }
+}
+
+// Самые узкие экраны (320px)
+@media (max-width: 349px) {
+  .tag {
+    padding: 0 5px;
+    font-size: 10px;
+  }
+
+  .contacts__title-wrap {
+    font-size: 82px;
+  }
+
+  .contacts__lead {
+    left: 140px;
   }
 }

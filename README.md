@@ -24,14 +24,12 @@ src/scss/_tokens.scss цвета, шрифты, размеры из Figma
 src/scss/_base.scss   сброс стилей и общие классы
 src/scss/_components.scss кнопки, пилюли, навигация
 src/scss/_home.scss   стили главной
+src/scss/_tablet.scss ширины 768–1279px (планшеты, небольшие ноутбуки)
 src/js/main.js        подключение стилей, автозапуск видео при прокрутке
-src/assets/           изображения (WebP) и видео (MP4)
+src/assets/           изображения (WebP), видео (MP4) и шрифты Lato (WOFF2)
 public/               файлы, которые копируются как есть (сюда можно положить новое CV)
 ```
 
 ## Что заполнить
 
 - Ссылки на Telegram, LinkedIn, Email и CV: во всех HTML-файлах стоят заглушки `href="#"`.
-- Lato SemiBold: в Google Fonts его нет, сейчас вместо него Bold. Если есть файл
-  `Lato-Semibold.woff2`, положите его в `src/assets/fonts/` и раскомментируйте
-  `@font-face` в `src/scss/_fonts.scss`.

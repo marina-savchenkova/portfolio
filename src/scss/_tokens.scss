@@ -2,7 +2,7 @@
 :root {
   --color-white: #ffffff;
   --color-ink: #18181b;      // color/ink — кнопки, навигация
-  --color-heading: #181819;  // Text — заголовки и пилюли
+  --color-heading: #18181b;  // Text — заголовки и пилюли
   --color-text: #58585a;     // color/text — основной текст
   --color-soft: #f3f3f6;     // color/soft — фон пилюль
   --color-muted: #868688;    // счётчик «02 / 03»
@@ -11,7 +11,7 @@
   --font-body: 'Lato', system-ui, sans-serif;
 
   --radius-pill: 999px;
-  --shadow-float: 0 12px 18px rgba(0, 0, 0, 0.16);
+  --shadow-float: 0 12px 18px rgba(20, 20, 26, 0.16);
   --shadow-pill: 0 10px 30px rgba(20, 20, 26, 0.16);
 
   --container: 1440px;

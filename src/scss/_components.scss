@@ -40,12 +40,14 @@
 }
 
 // Состояние «наведено» для стрелки внутри любого интерактивного элемента
-.btn:hover .icon-arrow,
-.nav__link--accent:hover .icon-arrow,
-.pill-link:hover .icon-arrow {
-  --arrow-diag: 0;
-  --arrow-right: 1;
-  width: 28px;
+@media (hover: hover) {
+  .btn:hover .icon-arrow,
+  .nav__link--accent:hover .icon-arrow,
+  .pill-link:hover .icon-arrow {
+    --arrow-diag: 0;
+    --arrow-right: 1;
+    width: 28px;
+  }
 }
 
 // ---------- Кнопка (чёрная, 56px) ----------
@@ -79,8 +81,10 @@
     transition: opacity 0.35s ease;
   }
 
-  &:hover::before {
-    opacity: 1;
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
   }
 
   &:active {
@@ -93,8 +97,10 @@
 .btn--grow {
   transform-origin: left center;
 
-  &:hover {
-    transform: scale(1.09);
+  @media (hover: hover) {
+    &:hover {
+      transform: scale(1.09);
+    }
   }
 
   &:active {
@@ -168,8 +174,10 @@
     height: 16px;
   }
 
-  &:hover .icon-arrow {
-    width: 22px;
+  @media (hover: hover) {
+    &:hover .icon-arrow {
+      width: 22px;
+    }
   }
 
   // Теги в футере не двигаются при наведении
@@ -210,12 +218,16 @@
     height: 16px;
   }
 
-  &:hover .icon-arrow {
-    width: 22px;
+  @media (hover: hover) {
+    &:hover .icon-arrow {
+      width: 22px;
+    }
   }
 
-  &:hover {
-    background: #2b2a2a;
+  @media (hover: hover) {
+    &:hover {
+      background: #2b2a2a;
+    }
   }
 }
 
@@ -227,8 +239,10 @@
   background: var(--color-white);
   color: var(--color-ink);
 
-  &:hover {
-    background: #ececec;
+  @media (hover: hover) {
+    &:hover {
+      background: #ececec;
+    }
   }
 }
 
@@ -296,4 +310,21 @@
     opacity: 1;
     animation: none;
   }
+}
+
+// Рамка фокуса на чёрном меню — белая и внутри кнопки
+.nav__link:focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: -5px;
+}
+
+.nav__link--accent:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+.btn,
+.panel,
+.nav__link,
+.pill-link {
+  -webkit-tap-highlight-color: transparent;
 }

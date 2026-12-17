@@ -5,7 +5,7 @@
 // =========================================================
 
 .text-2 {
-  color: #575757;
+  color: var(--color-text);
 }
 
 // ---------- Первый экран ----------
@@ -225,7 +225,7 @@
   background: var(--color-soft);
   color: var(--color-ink);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 18px;
   white-space: nowrap;
 }
 
@@ -277,8 +277,15 @@
     transition: transform 0.5s var(--ease);
   }
 
-  &:hover > img {
-    transform: translateX(-50%) translateY(-8px);
+  @media (hover: hover) {
+    &:hover > img {
+      transform: translateX(-50%) translateY(-8px);
+    }
+
+    // Видео лежит поверх картинки отдельным слоем и поднимается вместе с ней
+    &:hover > .screen__overlay {
+      transform: translateY(-8px);
+    }
   }
 }
 
@@ -293,13 +300,15 @@
   mix-blend-mode: lighten;
   object-fit: cover;
   pointer-events: none;
+  // те же время и кривая, что у картинки экрана (.screen > img)
+  transition: transform 0.5s var(--ease);
 }
 
 // Результаты
 .results {
   display: flex;
   align-items: flex-start;
-  gap: min(260px, 18vw);
+  gap: min(260px, 18.06vw);
   padding: 60px var(--gutter) 0;
 }
 
@@ -324,7 +333,7 @@
 .result__label {
   font-weight: 600;
   font-size: 24px;
-  line-height: 24px;
+  line-height: 32px;
 }
 
 .result__value {
@@ -335,7 +344,7 @@
 }
 
 .result__note {
-  color: #000;
+  color: var(--color-heading);
   font-weight: 600;
   font-size: 24px;
   line-height: 32px;
@@ -445,6 +454,13 @@
 // =========================================================
 // ALEXOIL
 // =========================================================
+.page-alexoil,
+.page-uscode {
+  .next-case__shot--1 { top: 176px; left: 40.81%; }
+  .next-case__shot--2 { top: 124px; left: 60.15%; }
+  .next-case__shot--3 { top: 176px; left: 79.49%; }
+}
+
 .page-alexoil {
   .scene__media {
     top: 39px;
@@ -466,10 +482,6 @@
     rotate: -3deg;
     animation-delay: 0.85s, -3s;
   }
-
-  .next-case__shot--1 { top: 176px; left: 40.81%; }
-  .next-case__shot--2 { top: 124px; left: 60.15%; }
-  .next-case__shot--3 { top: 176px; left: 79.49%; }
 }
 
 // ---------- Карточки «глав» (KIDSUP: 04–06) ----------
@@ -488,7 +500,7 @@
   min-width: 0;
   padding: 32px;
   border-radius: 40px;
-  background: #f7f7f9;
+  background: var(--color-soft);
 }
 
 .chapter__title {
@@ -509,11 +521,6 @@
   font-weight: 600;
   font-size: 24px;
   line-height: 32px;
-}
-
-.chapter--lg .chapter__block {
-  font-size: 20px;
-  line-height: 28px;
 }
 
 .split__media--tall {
@@ -548,10 +555,6 @@
     top: 39px;
     left: 49.1%;
     width: min(665px, 46.18vw);
-  }
-
-  .scene__desc {
-    color: #575757;
   }
 
   .scene__stats {
@@ -599,8 +602,10 @@
     transition: transform 0.6s var(--ease);
   }
 
-  &:hover img {
-    transform: translateY(-8px);
+  @media (hover: hover) {
+    &:hover img {
+      transform: translateY(-8px);
+    }
   }
 }
 
@@ -648,7 +653,7 @@
     width: 262px;
     gap: 9px;
     padding: 16px 20px;
-    border-radius: 22px;
+    border-radius: 20px;
   }
 
   .card--float .card__title {
@@ -656,8 +661,8 @@
   }
 
   .card--float .card__text {
-    font-size: 12px;
-    line-height: 16px;
+    font-size: 14px;
+    line-height: 20px;
   }
 
   .card--env {

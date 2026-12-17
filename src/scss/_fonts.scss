@@ -1,11 +1,26 @@
-// Lato SemiBold (600) отсутствует в Google Fonts.
-// Положите файл в src/assets/fonts/ и раскомментируйте блок ниже —
-// тогда все подписи с font-weight: 600 станут точно как в макете.
+// Lato 2.0 (лицензия SIL OFL) лежит в проекте: в версии Google Fonts нет
+// кириллицы и SemiBold, поэтому русский текст рисовался системным шрифтом.
+// Файлы урезаны до латиницы, кириллицы и нужных знаков.
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/Lato-Regular.woff2') format('woff2');
+}
 
-// @font-face {
-//   font-family: 'Lato';
-//   font-style: normal;
-//   font-weight: 600;
-//   font-display: swap;
-//   src: url('../assets/fonts/Lato-Semibold.woff2') format('woff2');
-// }
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/Lato-Semibold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/Lato-Bold.woff2') format('woff2');
+}

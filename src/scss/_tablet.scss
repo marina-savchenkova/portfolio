@@ -1,0 +1,229 @@
+// =========================================================
+// Планшеты и небольшие ноутбуки: 768–1279px.
+// Макета для этих ширин нет, поэтому здесь десктопная вёрстка,
+// подогнанная так, чтобы ничего не вылезало за край и не накладывалось.
+// =========================================================
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  // ---------- Главная ----------
+  .page-home main,
+  .cases {
+    gap: 128px;
+  }
+
+  .hero {
+    min-height: calc(77px + 48.7vw);
+  }
+
+  // Текст не заходит под фото (ширина фото 29.65vw)
+  .hero__lead {
+    max-width: 54vw;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .hero__cta {
+    margin-top: 40px;
+  }
+
+  .case {
+    gap: 48px;
+  }
+
+  .case__head {
+    height: auto;
+  }
+
+  .case__intro {
+    min-width: 0;
+  }
+
+  .case__aside {
+    flex: 0 0 42%;
+    width: auto;
+    height: auto;
+  }
+
+  .case__desc {
+    width: auto;
+    margin-top: 32px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .case__aside .btn {
+    margin-top: 24px;
+  }
+
+  .contacts__title-wrap {
+    --fs-contact: 17.6vw;
+    font-size: var(--fs-contact);
+  }
+
+  // ---------- Первый экран кейса ----------
+  .page-alexoil .scene__media,
+  .page-kidsup .scene__media {
+    top: 84px;
+  }
+
+  // Высота по скриншоту, чтобы под ним не оставалась пустая полоса
+  .page-uscode .scene {
+    height: calc(412px + 35.2vw + 60px);
+  }
+
+  .page-uscode .card--float {
+    top: 132px;
+    width: 216px;
+  }
+
+  .page-uscode .card--float .card__title {
+    font-size: 32px;
+  }
+
+  .scene__desc {
+    top: calc(144px + var(--fs-scene) * 0.9);
+    width: 42vw;
+  }
+
+  .card--bonus,
+  .card--days,
+  .card--practice {
+    right: var(--gutter);
+    left: auto !important;
+  }
+
+  .page-kidsup .card--pro,
+  .page-alexoil .card--search {
+    top: 470px;
+    left: 50%;
+  }
+
+  // ---------- Тело кейса ----------
+  .case-body {
+    gap: 128px;
+    padding-top: 112px;
+  }
+
+  .section-title--xl {
+    font-size: 64px;
+  }
+
+  .intro__row > .section-title {
+    flex: 0 0 32%;
+  }
+
+  .intro__content {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .chip {
+    height: auto;
+    min-height: 48px;
+    padding: 10px 24px;
+    white-space: normal;
+  }
+
+  // Шесть экранов в ряд не помещаются — три и три
+  .screens {
+    display: grid;
+    grid-template-columns: repeat(3, 191px);
+    justify-content: space-evenly;
+    row-gap: 48px;
+  }
+
+  .results {
+    gap: 40px;
+  }
+
+  .results__title {
+    flex: 0 0 32%;
+  }
+
+  .split__text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .split__media {
+    flex: 0 0 44%;
+    margin-right: var(--gutter);
+  }
+
+  .chapters {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .chapter {
+    width: 100%;
+  }
+
+  // ---------- Следующий кейс ----------
+  .next-case__card {
+    height: max(41.67vw, 460px);
+  }
+
+  .next-case__title {
+    font-size: calc(var(--fs-case) * 0.85);
+  }
+
+  .next-case__desc {
+    top: calc(100px + var(--fs-case) * 0.85);
+    width: 33%;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .next-case__shot {
+    top: auto !important;
+    bottom: -24px;
+    width: 17.5%;
+  }
+
+  .next-case__shot--2 {
+    bottom: 16px;
+  }
+}
+
+// Узкие планшеты: плавающие карточки первого экрана перекрывали бы текст
+// и телефон, поэтому здесь их нет — как и на мобильной версии
+@media (min-width: 768px) and (max-width: 1023px) {
+  .card--float {
+    display: none;
+  }
+
+  .scene {
+    height: 860px;
+  }
+
+  .page-alexoil .scene__media,
+  .page-kidsup .scene__media {
+    top: 130px;
+  }
+
+  // Две карточки со статистикой делят ширину поровну
+  .scene__stats,
+  .page-kidsup .scene__stats {
+    top: 600px;
+    right: var(--gutter);
+    left: var(--gutter);
+  }
+
+  .card--stat {
+    flex: 1 1 0;
+    width: auto;
+  }
+
+  .section-title--xl {
+    font-size: 52px;
+  }
+
+  .page-uscode .scene {
+    height: calc(340px + 35.2vw + 60px);
+  }
+
+  .page-uscode .scene__media {
+    top: 340px;
+  }
+}
